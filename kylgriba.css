@@ -2,184 +2,189 @@
    ÜHINE PÄIS (HEADER), NAVIGATSIOON JA KÜLGRIBA
    ================================================================================ */
 
-/* Lisab kõigile elementidele terava 2px nihkega tekstivarju, et tekst eristuks kirjust taustast */
+/* Lisab kõigile elementidele terava 2px nihkega tekstivarju, et tekst eristuks kirjust taustast (parandatud: - -> *) */
 * {
-    text-shadow: 2px 2px 0px #1e1e1e;
+    text-shadow: 2px 2px 0px #1e1e1e; /* 2px paremale, 2px alla, 0px hajutust, tumehall värv */
 }
 
-/* Jätab ankur-lingiga liikumisel pealkirjade kohale fikseeritud päise + lisaruumi jagu puhvrit */
+/* Jätab lehesisese ankur-lingiga liikumisel pealkirjade kohale puhvri, et päis neid ära ei kataks */
 h2,
 h3 {
-    scroll-margin-top: calc(var(--header-height, 104px) + 16px);
+    scroll-margin-top: calc(var(--header-height, 104px) + 16px); /* Päise kõrgus + 16px lisaruumi */
 }
 
-/* Lülitab sisse sujuva kerimise lehesiseste ankurlinkide vahel liikumisel */
+/* Lülitab sisse sujuva (liugleva) kerimise lehesiseste linkide vahel liikumisel */
 html {
     scroll-behavior: smooth;
 }
 
-/* Fikseeritud päis, mis püsib ekraani ülaservas ja kordab kivimüüri taustapilti horisontaalselt */
+/* Fikseeritud ülemine päiseriba kivimüüri taustapildiga */
 .header_taust {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 30; /* Kõrgem kiht kui külgribal, et päis jääks alati peale */
-    height: var(--header-height, 104px);
-    padding: 0 20px;
+    position: fixed; /* Hoiab päise ekraani ülaservas paigal ka lehte alla kerides */
+    top: 0; /* Paigutab täpselt ülemisse serva */
+    left: 0; /* Paigutab täpselt vasakusse serva */
+    width: 100%; /* Laiub üle kogu ekraani */
+    z-index: 30; /* Kõrgem kiht kui külgribal (20), et päis jääks alati peale */
+    height: var(--header-height, 104px); /* Kõrgus muutujast või vaikimisi 104px */
+    padding: 0 20px; /* 0px vahe üleval/all, 20px vasakul/paremal */
     border-bottom: 4px solid #2b2b2b; /* Tume alumine ääris eraldamaks päist sisust */
-    background-image: var(--img-kivim, url("pildid/kivim.jpg"));
-    background-repeat: repeat-x;
-    background-position: top left;
-    background-size: auto 100px;
-    image-rendering: pixelated; /* Säilitab piksligraafika teravuse skaleerimisel */
-    display: flex;
-    align-items: center;
-    gap: 40px; /* Vahe logo ja navigeerimisnuppude vahel */
+    background-image: var(--img-kivim, url("pildid/kivim.jpg")); /* Taustapilt muutujast või failist */
+    background-repeat: repeat-x; /* Kordab taustapilti ainult horisontaalselt */
+    background-position: top left; /* Alustab tausta joonistamist ülevalt vasakult */
+    background-size: auto 100px; /* Taustapildi kõrgus 100px, laius kohandub automaatselt */
+    image-rendering: pixelated; /* Säilitab piksligraafika teravuse ilma udususeta */
+    display: flex; /* Paigutab logo ja nupud ühele reale */
+    align-items: center; /* Joondab elemendid vertikaalselt keskele */
+    gap: 40px; /* Jätab logo ja navigeerimisnuppude vahele 40px ruumi */
 }
 
-/* Vasakul asuv ikoon/logo, millele JavaScript seob külgriba avamise ja sulgemise */
+/* Vasakul asuv ikoon/logo, millele vajutades avatakse ja suletakse külgriba */
 .logo {
-    background: var(--img-ikoon, url("pildid/ikoon.png")) no-repeat center / contain;
-    height: 60px;
-    width: 60px;
-    flex-shrink: 0; /* Ei lase logol kitsas ruumis kokku suruda */
-    cursor: pointer;
+    background: var(--img-ikoon, url("pildid/ikoon.png")) no-repeat center / contain; /* Kuvab ikooni keskel tervikuna */
+    height: 60px; /* Ikooni kõrgus */
+    width: 60px; /* Ikooni laius */
+    flex-shrink: 0; /* Ei lase ikoonil kitsas ruumis kokku suruda */
+    cursor: pointer; /* Näitab hiirega peale minnes käekujulist kursorit */
 }
 
 /* Peamiste navigeerimislinkide konteiner päises */
 .nav-ala {
-    display: flex;
-    align-items: center;
+    display: flex; /* Paigutab nupud kõrvuti ritta */
+    align-items: center; /* Joondab nupud vertikaalselt keskele */
     flex-wrap: wrap; /* Lubab nuppudel vajadusel uuele reale murduda */
-    gap: 20px;
-    min-width: 0; /* Aitab flex-elemendil vajadusel õigesti kokku tõmbuda */
+    gap: 20px; /* Nuppude vaheline kaugus */
+    min-width: 0; /* Aitab flex-konteineril kitsas ruumis õigesti kokku tõmbuda */
 }
 
 /* Päises olevad nupuna kujundatud lingid */
 .nav-ala .link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    height: auto;
-    color: var(--white, #ffffff);
-    text-decoration: none;
-    font-style: italic;
-    font-size: 18px;
-    padding: 16px 32px;
-    text-align: center;
-    white-space: nowrap; /* Hoiab nupu teksti ühel real */
-    background: var(--img-nupp, url("pildid/nupp.png")) no-repeat center / 100% 100%; /* Venitab nupupildi täpselt nupu mõõtu */
-    cursor: pointer;
-    border: none;
+    display: inline-flex; /* Võimaldab teksti nupu sees täpselt keskele joondada */
+    align-items: center; /* Vertikaalne tsentreerimine */
+    justify-content: center; /* Horisontaalne tsentreerimine */
+    width: auto; /* Laius sõltub tekstist ja polsterdusest */
+    height: auto; /* Kõrgus sõltub tekstist ja polsterdusest */
+    color: var(--white, #ffffff); /* Teksti värv (valge) */
+    text-decoration: none; /* Eemaldab lingi vaikimisi allajoonimise */
+    font-style: italic; /* Kaldkiri */
+    font-size: 18px; /* Kirja suurus */
+    padding: 16px 32px; /* Sisemine ruum: 16px üleval/all, 32px vasakul/paremal */
+    text-align: center; /* Tekst keskele joondatud */
+    white-space: nowrap; /* Hoiab nupu teksti alati ühel real */
+    background: var(--img-nupp, url("pildid/nupp.png")) no-repeat center / 100% 100%; /* Venitab nupupildi täpselt nupu suuruseks */
+    cursor: pointer; /* Käekujuline kursor */
+    border: none; /* Eemaldab äärise */
 }
 
-/* Kerge heleduse suurendamine hiirekursoriga nupu peale liikudes */
+/* Teeb nupu heledamaks, kui hiirekursor selle peale liigub */
 .nav-ala .link:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.1); /* Suurendab heledust 10% võrra */
 }
 
-/* Külgriba — algolekus peidetud vasakule (-230px) ja kerib vertikaalselt vaid vajadusel */
+/* Külgriba — algolekus vasakule ekraanist välja peidetud (-230px) */
 .kylgriba {
-    position: fixed;
-    top: var(--header-height, 104px);
-    left: 0;
-    height: calc(100vh - var(--header-height, 104px));
-    max-height: calc(100dvh - var(--header-height, 104px)); /* Arvestab dünaamilist vaateakna kõrgust mobiilis */
-    z-index: 20;
-    width: 230px;
-    background-image: var(--img-kivim, url("pildid/kivim.jpg"));
-    background-repeat: repeat; /* Kordab tausta nii horisontaalselt kui ka vertikaalselt */
-    background-position: top left;
-    background-size: 100px 100px;
-    image-rendering: pixelated;
-    border-right: 4px solid #2b2b2b;
-    padding: 30px 20px;
-    flex-shrink: 0;
-    margin-left: -230px; /* Peidab külgriba ekraani vasakust servast välja */
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch; /* Sujuv kerimine iOS-i seadmetes */
-    transition: margin-left 0.3s ease-in-out; /* Sujuv sisse- ja väljaliugemise animatsioon */
+    position: fixed; /* Fikseeritud ekraani vasakusse serva */
+    top: var(--header-height, 104px); /* Algab täpselt päise alt */
+    left: 0; /* Kinnitatud vasakusse serva */
+    height: calc(100vh - var(--header-height, 104px)); /* Kõrgus: kogu ekraan miinus päis */
+    max-height: calc(100dvh - var(--header-height, 104px)); /* Arvestab mobiilibrauserite muutuva kõrgusega */
+    z-index: 20; /* Jääb päise (30) alla, aga ülejäänud sisu peale */
+    width: 230px; /* Külgriba laius */
+    background-image: var(--img-kivim, url("pildid/kivim.jpg")); /* Kivimüüri taust */
+    background-repeat: repeat; /* Kordab taustapilti nii horisontaalselt kui ka vertikaalselt */
+    background-position: top left; /* Alustab tausta ülevalt vasakult */
+    background-size: 100px 100px; /* Iga taustaplaadi suurus 100x100px */
+    image-rendering: pixelated; /* Hoiab pikslid teravana */
+    border-right: 4px solid #2b2b2b; /* Tume parempoolne ääris */
+    padding: 30px 20px; /* Sisemine ruum: 30px üleval/all, 20px külgedel */
+    flex-shrink: 0; /* Ei lase ribal kokku suruda */
+    margin-left: -230px; /* Lükkab külgriba oma laiuse võrra vasakule peitu */
+    overflow-y: auto; /* Lubab vertikaalset kerimist, kui nuppe on rohkem kui ekraanile mahub */
+    overflow-x: hidden; /* Keelab horisontaalse kerimise */
+    -webkit-overflow-scrolling: touch; /* Sujuv puutekerimine iOS-i seadmetes */
+    transition: margin-left 0.3s ease-in-out; /* 0.3-sekundiline sujuv sisse- ja väljaliugemise animatsioon */
 }
 
-/* Kui JavaScript lisab "active" klassi, libiseb külgriba nähtavale */
+/* Kui JavaScript lisab külgribale "active" klassi, liigub see nähtavale */
 .kylgriba.active {
-    margin-left: 0;
+    margin-left: 0; /* Taastab vasaku veerise 0 peale ehk toob riba ekraanile */
 }
 
-/* Külgriba linkide vertikaalne loend */
+/* Külgriba linkide vertikaalne nimekiri */
 .kylgriba ul {
-    list-style-type: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-left: 5px;
-    gap: 30px;
+    list-style-type: none; /* Eemaldab nimekirja täpid */
+    display: flex; /* Kasutab flex-paigutust */
+    flex-direction: column; /* Paigutab elemendid üksteise alla tulpa */
+    align-items: center; /* Joondab elemendid horisontaalselt keskele */
+    padding-left: 5px; /* Väike vasakpoolne sisemine taane */
+    gap: 30px; /* Nuppude vaheline kaugus */
 }
 
+/* Külgriba nimekirja üksik rida */
 .kylgriba li {
-    width: 100%;
-    text-align: center;
+    width: 100%; /* Täidab kogu külgriba sisemise laiuse */
+    text-align: center; /* Tekst keskele */
 }
 
 /* Külgriba sees olevad nupulingid */
 .kylg_link {
-    display: block;
-    width: 100%;
-    height: auto;
-    color: var(--white, #ffffff);
-    text-decoration: none;
-    font-size: 18px;
-    padding: 12px 10px;
-    word-break: break-word; /* Murrab pikad sõnad, et need ribast välja ei ulatuks */
-    background: var(--img-nupp, url("pildid/nupp.png")) no-repeat center / 100% 100%;
-    cursor: pointer;
-    border: none;
+    display: block; /* Muudab lingi plokkelemendiks, et see täidaks kogu laiuse */
+    width: 100%; /* Täislaius */
+    height: auto; /* Kõrgus vastavalt sisule */
+    color: var(--white, #ffffff); /* Valge tekst */
+    text-decoration: none; /* Ilma allajoonimiseta */
+    font-size: 18px; /* Kirja suurus */
+    padding: 12px 10px; /* Sisemine ruum: 12px üleval/all, 10px külgedel */
+    word-break: break-word; /* Murrab liiga pikad sõnad uuele reale, et need ribast välja ei ulatuks */
+    background: var(--img-nupp, url("pildid/nupp.png")) no-repeat center / 100% 100%; /* Nupu taustapilt */
+    cursor: pointer; /* Käekujuline kursor */
+    border: none; /* Ilma ääriseta */
 }
 
+/* Külgriba nupu heleduse muutus hiirega peale minnes */
 .kylg_link:hover {
     filter: brightness(1.1);
 }
 
 
 /* ====================================================================================
-   PÄISE JA KÜLGRIBA RESPONSIIVSUS
+   PÄISE JA KÜLGRIBA RESPONSIIVSUS (KOHANDUMINE ERINEVATE EKRAANIDEGA)
    ================================================================================ */
 
-/* Tahvel / keskmine ekraan rõhtpaigutuses (välistab madala telefoni landscape-vaate) */
+/* Tahvelarvutid ja keskmise laiusega ekraanid rõhtpaigutuses (välistab madalad telefoniekraanid) */
 @media screen and (max-width: 1100px) and (min-width: 769px) and (min-height: 501px) and (orientation: landscape) {
-    /* Paigutab päise elemendid üksteise alla ja lubab taustal mitmel real korduda */
+    /* Paigutab päise elemendid üksteise alla ja kohandab tausta */
     .header_taust {
-        flex-direction: column;
-        height: auto;
-        padding: 15px 20px;
-        gap: 15px;
-        background-repeat: repeat;
+        flex-direction: column; /* Logo üles, nupud selle alla */
+        height: auto; /* Kõrgus kohandub vastavalt sisule */
+        padding: 15px 20px; /* Sisemine polsterdus */
+        gap: 15px; /* Vahe logo ja nuppude vahel */
+        background-repeat: repeat; /* Kordab taustapilti ka vertikaalselt, kuna päis on kõrgem */
     }
 
-    /* Nihutab külgriba allapoole, et see ei kattuks kõrgemaks muutunud päisega */
+    /* Nihutab külgriba allapoole, et see ei jääks kõrgema päise alla */
     .kylgriba {
-        top: 190px;
-        height: calc(100vh - 190px);
+        top: 190px; /* Algab 190px kõrguselt */
+        height: calc(100vh - 190px); /* Uus kõrgus */
         max-height: calc(100dvh - 190px);
     }
 
+    /* Tsentreerib päise nupud */
     .nav-ala {
         justify-content: center;
         gap: 10px;
     }
 
+    /* Kohandab päise nuppude laiust ja kirjasuurust */
     .nav-ala .link {
-        width: 90vw;
-        max-width: var(--button-width, 400px);
-        font-size: 16px;
+        width: 90vw; /* Laius 90% ekraanist */
+        max-width: var(--button-width, 400px); /* Maksimaalne laius 400px */
+        font-size: 16px; /* Veidi väiksem tekst */
     }
 
+    /* Kohandab külgriba nuppude teksti */
     .kylg_link {
-        font-size: 14px;
-        word-break: normal;
+        font-size: 14px; /* Väiksem tekst */
+        word-break: normal; /* Tavapärane sõnamurdmine */
         overflow-wrap: normal;
     }
 }
@@ -194,11 +199,12 @@ html {
 
     /* Kompaktsem päis mobiilivaates */
     .header_taust {
-        height: var(--mobile-header-height, 74px);
-        padding: 10px 12px;
-        gap: 12px;
+        height: var(--mobile-header-height, 74px); /* Madalam päis (74px) */
+        padding: 10px 12px; /* Väiksem polsterdus */
+        gap: 12px; /* Väiksem vahe logo ja nuppude vahel */
     }
 
+    /* Väiksem logo mobiilivaates */
     .logo {
         height: 44px;
         width: 44px;
@@ -206,13 +212,13 @@ html {
 
     /* Muudab päise navigeerimise üherealiseks horisontaalselt keritavaks ribaks */
     .nav-ala {
-        flex: 1;
-        min-width: 0;
-        gap: 8px;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
+        flex: 1; /* Võtab kogu vaba ruumi logo kõrval */
+        min-width: 0; /* Lubab konteineril kitsamaks minna */
+        gap: 8px; /* Väiksem vahe nuppude vahel */
+        flex-wrap: nowrap; /* Ei lase nuppudel uuele reale murduda */
+        overflow-x: auto; /* Lubab nuppe sõrmega horisontaalselt kerida */
+        overflow-y: hidden; /* Keelab vertikaalse kerimise */
+        -webkit-overflow-scrolling: touch; /* Sujuv kerimine iOS-is */
         scrollbar-width: none; /* Peidab kerimisriba Firefoxis */
     }
 
@@ -221,22 +227,24 @@ html {
         display: none;
     }
 
+    /* Väiksemad ja kompaktsemad päisenupud mobiilis */
     .nav-ala .link {
-        flex-shrink: 0;
-        font-size: 14px;
-        padding: 8px 12px;
+        flex-shrink: 0; /* Ei lase nuppudel kokku pressida, vaid laseb neid kerida */
+        font-size: 14px; /* Väiksem tekst */
+        padding: 8px 12px; /* Väiksem polsterdus */
     }
 
-    /* Kitsam ja lühema nihkega (-140px) külgriba mobiilseadmetele */
+    /* Kitsam külgriba mobiilseadmetele */
     .kylgriba {
-        top: var(--mobile-header-height, 74px);
+        top: var(--mobile-header-height, 74px); /* Algab mobiilipäise alt */
         height: calc(100vh - var(--mobile-header-height, 74px));
         max-height: calc(100dvh - var(--mobile-header-height, 74px));
-        width: 140px;
-        margin-left: -140px;
-        padding: 10px 8px;
+        width: 140px; /* Kitsam laius (140px) */
+        margin-left: -140px; /* Peidetud olekus täpselt oma laiuse võrra vasakul */
+        padding: 10px 8px; /* Väiksem sisemine ruum */
     }
 
+    /* Väiksemad nupud külgribal */
     .kylg_link {
         font-size: 14px;
         padding: 12px 6px;
