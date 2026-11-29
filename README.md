@@ -6,9 +6,10 @@ Projekt *poiss* saab olema **Minecrafti fännileht**, mis koosneb kolmest osast:
 Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko**.
 
 Igaüks korraldab oma lehekülje *HTML*, *CSS* ja *JS* koodi: *Erik*: **pealehe**, *Laurits*: **tutvustava vahelehe** ja *Kevin*: **kalkulaatori vahelehe**. Jaotus on selline seetõttu, et igaüks saaks harjtuada veebilehe loomist. Lõpuks tuleb kokku **ühtne veebisait**.
+Iga nädal meil toimuvad kohtumised Deltas esmaspäeval(või vastavalt võimalustele).
 
 **Veebilehe saate külastada siin:** `https://kodu.ut.ee/~polyanskiy/projekt/pealeht.html`
-(Veebileht on hostitud Eriku TU kodu.ut.ee serveris)
+(Veebileht on hostitud Eriku TÜ kodu.ut.ee kodukaustas)
 
 # Normid
 Rühmatöö normid **säilivad**, muutusi pole lisada.
@@ -39,3 +40,7 @@ Kõik lehed peaksid töötama ka *telefonis*, kuid ei saa me tagada, et **proble
 # GitHub
 
 Projektis on meil kõigil *oma haru*, kus panneme meie poolt tehtud **muudatused** ning pärast paneme neid kõik kokku *"main"* harusse. **Tegime nii, et igaüks saaks parem katsetada Giti'ga töötamist.**
+
+# Ai kasutus
+
+Projektis on kasutatud *Gemini ja ChatGpt* tehisintellektid **koodi parema mõistmiseks ja õppimiseks**. **Kogu kood (välja arvatud JS, mis on kopeeritud Internetist) on meie poolt kirjutatud ja kõik ideed ja implementatsioonid tegime ise (+Interneti abimaterjalid).**

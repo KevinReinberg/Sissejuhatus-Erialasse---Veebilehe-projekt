@@ -31,7 +31,7 @@ html {
     background-image: var(--img-kivim, url("pildid/kivim.jpg"));
     background-repeat: repeat-x;
     background-position: top left;
-    background-size: 100px 100px;
+    background-size: auto 100px;
     image-rendering: pixelated; /* Säilitab piksligraafika teravuse skaleerimisel */
     display: flex;
     align-items: center;

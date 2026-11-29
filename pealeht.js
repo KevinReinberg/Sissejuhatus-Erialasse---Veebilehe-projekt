@@ -117,15 +117,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 /* Lühendab pika commit'i sõnumi, et see mahuks nupu sisse */
                 const lühikeSõnum = sõnum.length > 18 ? sõnum.substring(0, 15) + "..." : sõnum;
-
+                /* lisab nuppu klassi commitidele */
                 const li = document.createElement("li");
                 li.className = "nupp";
-
+                /* loob lingi commitidele */
                 const a = document.createElement("a");
                 a.href = commitUrl;
                 a.target = "_blank";
                 a.textContent = `${lühikeSõnum} (${autor})`;
-
+                /*lisab lingid listisse */
                 li.appendChild(a);
                 commitideKast.appendChild(li);
             });
@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
         function showError() {
             commitideKast.innerHTML = "<li class=\"nupp laeb\">Laadimine ebaonnestus</li>";
         }
-
+        
         /* 1. Kontrollib, kas brauseri localStorage'is on juba kehtiv vahemälu */
         try {
             const cachedRaw = localStorage.getItem(cacheKey);
