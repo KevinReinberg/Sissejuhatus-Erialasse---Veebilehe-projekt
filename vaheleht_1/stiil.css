@@ -1,118 +1,147 @@
+/*
+    CSS määrab HTML-lehe välimuse: värvid, fondid, suurused ja paigutuse.
+    Kommentaarid on selgitused, mida brauser kujundamisel ei kasuta.
+
+    Reegli kuju on: valija { omadus: väärtus; }
+    Valija ütleb, millistele HTML-elementidele reegel kehtib.
+    Näiteks .tekst valib elemendid, millel on HTML-is class="tekst".
+    #kopeeri valib elemendi, millel on id="kopeeri".
+
+    margin = väline vahe; padding = sisemine vahe sisu ja serva vahel.
+    px tähendab CSS-pikslit. Protsentides laius sõltub ümbritseva elemendi laiusest.
+    Siinsed failiteed algavad sellest kaustast, kus asub stiil.css.
+*/
+
+/* Teeme fondifaili brauserile kättesaadavaks nimega "Minecraft". */
 @font-face {
-    font-family: "Minecraft";
-    src: url("../minecraft.ttf");
-    font-weight: normal;
-    font-style: normal;
+    font-family: "Minecraft"; /* Selle nime abil saame fonti allpool kasutada. */
+    src: url("minecraft.ttf"); /* Fondifail asub stiil.css-iga samas kaustas. */
+    font-weight: normal; /* See fail kirjeldab tavalise paksusega kirja. */
+    font-style: normal; /* See fail kirjeldab püstkirja, mitte kaldkirja. */
 }
 
+/* Tärn valib kõik HTML-elemendid. */
 * {
+    /* Määratud laius ja kõrgus sisaldavad ka padding'ut ja piirjoont, kuid mitte margin'it. */
     box-sizing: border-box;
 }
 
+/* body on kogu lehe nähtavat sisu ümbritsev HTML-element. */
 body {
-    margin: 0;
-    font-family: "Minecraft", monospace;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #f5f5f5;
-    background-color: #333333;
+    margin: 0; /* Eemaldame brauseri vaikimisi jäetud vahe lehe servades. */
+    font-family: "Minecraft", monospace; /* Kui Minecrafti font ei lae, kasutame monospace-varufonti. */
+    font-size: 16px; /* Lehe teksti põhisuurus. */
+    line-height: 1.6; /* Rea kõrgus on 1,6 korda fondi suurus. */
+    color: #f5f5f5; /* Teksti värv: peaaegu valge. # alustab siin värvikoodi. */
+    background-color: #333333; /* Lehe tumehall taustavärv. */
 }
 
+/* Lehe välimine ala: vasak sammas ja parem sisuosa. */
 .leht {
-    display: flex;
-    min-height: 100vh;
-    background-image: url("../pildid/cobblestone.png");
-    background-repeat: repeat;
-    background-size: 160px 160px;
-    background-position: left top;
-    image-rendering: pixelated;
+    display: flex; /* Paigutame selle elemendi otsesed lapsed kõrvuti. */
+    min-height: 100vh; /* Vähemalt brauseri vaateala kõrgune; pikema sisuga saab kõrgemaks kasvada. */
+    background-image: url("pildid/cobblestone.png"); /* Pilt asub CSS-i kõrval olevas pildid-kaustas. */
+    background-repeat: repeat; /* Kordame pilti mõlemas suunas, et kogu taust oleks kaetud. */
+    background-size: 160px 160px; /* Ühe korduva taustapildi laius ja kõrgus. */
+    background-position: left top; /* Taustamuster algab elemendi vasakust ülanurgast. */
+    image-rendering: pixelated; /* Pildi suurendamisel säilitame pikslilise välimuse. */
 }
 
+/* Vasak dekoratiivne sammas võtab osa lehe laiusest. */
 .sammas {
-    width: 15%;
+    width: 15%; /* 15% ümbritseva .leht-elemendi laiusest. */
 }
 
+/* Parempoolne ala sisaldab ülemisi ribasid ja tekstiga sisuosa. */
 .parem {
-    width: 85%;
-    min-width: 0;
+    width: 85%; /* Ülejäänud osa lehe laiusest. */
+    min-width: 0; /* Lubame flex-paigutuses alal kitseneda ka siis, kui sisu on pikk. */
 }
 
+/* Tühjad ülemised ribad: nende kaudu jääb näha välimise ala taust. */
 .riba {
-    height: 80px;
+    height: 80px; /* Iga riba kõrgus. */
 }
 
+/* Tekstiala ümbritsev tellistest taust. */
 .sisu {
-    background-image: url("../pildid/brick.png");
-    background-repeat: repeat;
-    background-size: 160px 160px;
-    padding: 32px;
+    background-image: url("pildid/brick.png"); /* Tellisetekstuuri fail. */
+    background-repeat: repeat; /* Kordame tekstuuri horisontaalselt ja vertikaalselt. */
+    background-size: 160px 160px; /* Ühe tekstuuripildi mõõtmed. */
+    padding: 32px; /* Jätame sisule igast servast 32 pikslit ruumi. */
 }
 
+/* Tume kast, mille sees on pealkirjad, lõigud ja kopeerimise nupp. */
 .tekst {
-    max-width: 1000px;
-    overflow-wrap: break-word;
-    margin: 0 auto;
-    padding: 32px;
-    background-color: rgba(0, 0, 0, 0.82);
+    max-width: 1000px; /* Tekstikast ei lähe laiemaks kui 1000 pikslit. */
+    overflow-wrap: break-word; /* Vajadusel murrame pika sõna, et see kastist välja ei ulatuks. */
+    margin: 0 auto; /* Ülal ja all on vahe 0; võrdsed automaatsed küljevahed keskendavad kasti. */
+    padding: 32px; /* Teksti ja kasti serva vahele jääb igast küljest 32 pikslit. */
+    background-color: rgba(0, 0, 0, 0.82); /* Must taust: 82% kattev ja 18% läbipaistev. */
 }
 
+/* Kõik HTML-i h2-pealkirjad. */
 h2 {
-    font-size: 24px;
-    margin: 40px 0 20px;
+    font-size: 24px; /* Pealkirja teksti suurus. */
+    margin: 40px 0 20px; /* Kolm väärtust: ülal 40px, külgedel 0, all 20px. */
 }
 
+/* Kehtib h2-le ainult siis, kui see on oma vanema esimene laps-element. */
 h2:first-child {
-    margin-top: 0;
+    margin-top: 0; /* Eemaldame selle pealkirja ülemise välisvahe. */
 }
 
+/* Väiksemad ehk h3-pealkirjad. */
 h3 {
     font-size: 20px;
-    margin: 28px 0 16px;
+    margin: 28px 0 16px; /* Ülal 28px, külgedel 0, all 16px. */
 }
 
+/* p tähistab HTML-is tekstilõiku. */
 p {
-    margin: 0 0 20px;
+    margin: 0 0 20px; /* Jätame lõigu alla 20 pikslit vahet. */
 }
 
+/* a tähistab HTML-is linki. */
+a {
+    color: #ffe699; /* Link on helekollane. */
+}
+
+/* :hover kehtib siis, kui hiirekursor on elemendi kohal. */
 a:hover {
-    color: white;
+    color: white; /* Muudame kursori all oleva lingi valgeks. */
 }
 
-.nupp-grupp {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.nupp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 220px;
-    max-width: 400px;
-    height: 60px;
-    padding: 12px 24px;
-    border: none;
-    text-decoration: none;
-    font-family: "Minecraft", monospace;
-    font-size: 18px;
-    color: #ffffff;
-    text-shadow: 2px 2px 0px #1e1e1e;
-    background: url("../pildid/nupp.png") no-repeat center / 100% 100%;
-    image-rendering: pixelated;
-    cursor: pointer;
-}
-
-.nupp:hover {
-    filter: brightness(1.1);
-}
-
+/*
+    Need reeglid kehtivad kuni 600 pikslit laia brauseri vaateala puhul, näiteks telefonis.
+    Need muudavad ülal määratud laiusi ja vahesid, et kitsal ekraanil jääks tekstile rohkem ruumi.
+*/
 @media (max-width: 600px) {
-    .sammas { width: 12%; }
-    .parem { width: 88%; }
-    .riba { height: 48px; }
-    .sisu { padding: 12px; }
-    .tekst { padding: 16px; }
+    .sammas { width: 12%; } /* Kitsam vasak sammas. */
+    .parem { width: 88%; } /* Selle võrra laiem parem ala. */
+    .riba { height: 48px; } /* Madalamad ülemised ribad. */
+    .sisu { padding: 12px; } /* Väiksem vahe tekstikasti ümber. */
+    .tekst { padding: 16px; } /* Väiksem vahe teksti ja kasti servade vahel. */
 }
+
+/* Kujundame nuppu, mille HTML-i id on "kopeeri". Kopeerimise teeb eraldi JavaScript. */
+#kopeeri {
+    display: block; /* Nupp paikneb tavapärases tekstivoos omaette real. */
+    margin: 20px 0; /* Kaks väärtust: ülal ja all 20px, külgedel 0. */
+    padding: 10px 18px; /* Nupu sees: ülal ja all 10px, külgedel 18px. */
+    border: 2px solid #aaa; /* Piirjoone paksus, pidev joon ja helehall värv. */
+    background: #555; /* Nupu hall taust. */
+    color: white; /* Nupu teksti värv. */
+    font: inherit; /* Kasutame vanemelemendi fondiseadeid, sealhulgas kirjatüüpi ja suurust. */
+    cursor: pointer; /* Nupu kohal muutub hiirekursor käekujuliseks. */
+}
+
+/* Hiirekursori all läheb nupu taust heledamaks. */
+#kopeeri:hover { background: #707070; }
+
+/*
+    :focus-visible näitab fookust siis, kui brauser peab seda vajalikuks,
+    näiteks kui kasutaja liigub Tab-klahviga nupule.
+    outline lisab välise kontuuri; outline-offset jätab kontuuri ja nupu vahele 3px.
+*/
+#kopeeri:focus-visible { outline: 3px solid #ffe699; outline-offset: 3px; }
