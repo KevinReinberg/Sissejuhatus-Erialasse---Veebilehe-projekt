@@ -1,7 +1,7 @@
 # Tutvustus
 Tere!
 
-Projekt *poiss* on veebisait **Minecrafti fännileht**, mis koosneb kolmest osast: **pealeht** ehk landing page, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mainitud maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega.
+Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **pealeht** ehk landing page, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mainitud maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega. 
 
 Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko**.
 
@@ -23,9 +23,11 @@ Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
 
 # Sisu
 **Ülevaade praeguse veebilehe funktsionaalsusest:** 
-Praegu on *2 vahelehte* ja *pealeht* ning ka *allikate leht*
+Praegu on *3 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 **Pealehel** on *otsingu riba* (otsib tutoriali nimes esinevate tähtede järgi) ja *"viimased muudatused"*, mis JS skripti kaudu võtab meie commit’ide sõnumid GitHubist ning paneb neid pealehele.
+
+**Allikad** lehel saab leida kõik kasutatud materjalid, mis on veebisaidi koostamisel kasutatud.
 
 **"Dark Triad Opening"** Põhiosa on satiirilises võtmes tutvustus Minecrafti serveri domineerimiseks. Lehel saab lisaks *kopeerida lehekülje sisu teksti osade kaupa*.
 
