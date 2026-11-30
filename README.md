@@ -43,7 +43,7 @@ Praegu on *3 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 Kõikidel vahelehtedel on *külgriba navigatsiooniks*, mis kasutab JS-scripti
 
-Veebisait on koostatud kasutamiseks ka mobiilseadmetel ja eri proportsioonidega kuvaritel.
+Veebisait on koostatud kasutamiseks ka *mobiilseadmetel* ja *eri proportsioonidega* kuvaritel.
 
 # GitHub
 
@@ -52,4 +52,4 @@ Projektis on meil kõigil *oma haru*, kus paneme meie poolt tehtud **muudatused*
 # AI kasutus
 
 Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte **koodi paremaks mõistmiseks ja õppimiseks**. 
-JS on koostatud AI abiga. Lisaks on veebilehtede stiili ühtlustamisel AI abi kasutatud.
+*JS* on koostatud AI abiga. Lisaks on veebilehtede *stiili ühtlustamisel* **AI abi kasutatud**.
