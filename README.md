@@ -31,7 +31,6 @@ Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
 
 # Sisu
 **Ülevaade praeguse veebilehe funktsionaalsusest:** 
-Praegu on *3 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 **Pealehel** on *otsingu riba* (otsib tutoriali nimes esinevate tähtede järgi) ja *"viimased muudatused"*, mis JS skripti kaudu võtab meie commit’ide sõnumid GitHubist ning paneb neid pealehele.
 
