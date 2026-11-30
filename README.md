@@ -47,9 +47,9 @@ Veebisait on koostatud kasutamiseks ka mobiilseadmetel ja eri proportsioonidega 
 
 # GitHub
 
-Projektis on igal liikmel *oma haru*, kuhu lähevad enda tehtud **muudatused** ning pärast liidetakse kõik kokku *Main* harusse. **Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.**
+Projektis on igal liikmel oma haru, kuhu lähevad enda tehtud **muudatused** ning pärast liidetakse kõik harud kokku ühte *Main* harusse. Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.
 
 # AI kasutus
 
-Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte **koodi paremaks mõistmiseks ja õppimiseks**. 
+Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte koodi paremaks mõistmiseks ja õppimiseks. 
 JS on koostatud AI abiga. Lisaks on veebilehtede stiili ühtlustamisel AI abi kasutatud.
