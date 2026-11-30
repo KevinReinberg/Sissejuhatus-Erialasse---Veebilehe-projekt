@@ -21,7 +21,7 @@ Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
 
 
 **Rühma normid:**
-(Igaüks:)
+
 1) On kohal rühma kohtumistel.
 2) Saabub kohtumistele ettevalmistunult.
 3) Teeb oma osa tööst.
