@@ -1,17 +1,17 @@
 # Tutvustus
 Tere!
 
-Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **pealeht** ehk landing page, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mainitud maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega. 
+Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **pealeht** ehk landing page, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mängu maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega. 
 
 Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko**.
 
 Igaüks korraldab oma lehekülje *HTML*, *CSS* ja *JS* koodi: 
 
-*Erik*: **pealehe**;
+*Erik*: **pealeht**;
 
-*Laurits*: **tutvustava vahelehe**;
+*Laurits*: **satiiriline tutvustav vaheleht**;
 
-*Kevin*: **kalkulaatori vahelehe**.
+*Kevin*: **kalkulaatori vaheleht**.
 
 Jaotus on selline, et igaüks saaks harjutada veebilehe loomist. Lõpuks tuleb kokku **ühtne veebisait**.
 Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
@@ -31,7 +31,6 @@ Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
 
 # Sisu
 **Ülevaade praeguse veebilehe funktsionaalsusest:** 
-Praegu on *3 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 **Pealehel** on *otsingu riba* (otsib tutoriali nimes esinevate tähtede järgi) ja *"viimased muudatused"*, mis JS skripti kaudu võtab meie commit’ide sõnumid GitHubist ning paneb neid pealehele.
 
@@ -47,9 +46,9 @@ Veebisait on koostatud kasutamiseks ka *mobiilseadmetel* ja *eri proportsioonide
 
 # GitHub
 
-Projektis on meil kõigil *oma haru*, kus paneme meie poolt tehtud **muudatused** ning pärast paneme need kõik kokku *"main"* harusse. **Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.**
+Projektis on igal liikmel oma haru, kuhu lähevad enda tehtud **muudatused** ning pärast liidetakse kõik harud kokku ühte *Main* harusse. Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.
 
 # AI kasutus
 
-Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte **koodi paremaks mõistmiseks ja õppimiseks**. 
-*JS* on koostatud AI abiga. Lisaks on veebilehtede *stiili ühtlustamisel* **AI abi kasutatud**.
+Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte koodi paremaks mõistmiseks ja õppimiseks. 
+JS on koostatud AI abiga. Lisaks on veebilehtede stiili ühtlustamisel AI abi kasutatud.
