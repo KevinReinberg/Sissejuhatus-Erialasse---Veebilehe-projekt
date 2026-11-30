@@ -1,19 +1,19 @@
 /* ====================================================================================
-   1. ROOT-MUUTUJAD, LÄHTESTAMINE (RESET) JA ÜLDSTIILID
+1. ROOT-MUUTUJAD, LÄHTESTAMINE (RESET) JA ÜLDSTIILID
    ================================================================================
    Määrab lehe baasväärtused, fondid, värvimuutujad ja nullib brauseri vaikimisi
    varud.
    ================================================================================ */
 
-/* Laeb internetist alla Minecrafti stiilis kirjatüübi */
+/* @font-face õpetab brauserile selgeks omaenda fondi failist, mida arvutis vaikimisi pole */
 @font-face {
-    font-family: "Minecraft";
-    src: url("../minecraft.ttf");
+    font-family: "Minecraft";           /* Nimi, millega me seda fonti hiljem koodis kutsume */
+    src: url("../minecraft.ttf");       /* "../" tähendab: liigu kaustapuus ühe taseme võrra ülespoole */
     font-weight: normal;
     font-style: normal;
 }
 
-/* :root on "mälu" ehk muutujate kogum. Kui muudad värvi või suurust siin,
+/* :root on muutujate kogum. Kui muudad värvi või suurust siin,
    muutub see automaatselt igal pool lehel, kus seda muutujat (var(...)) kasutatakse */
 :root {
     --text-color: #ffffff;              /* Põhiteksti valge värv */
@@ -24,7 +24,7 @@
     --shadow-color: #1e1e1e;            /* Tekstivarjude tume toon */
     --border-block-color: #e1f3fa;      /* Kaartide/plokkide abivärv */
 
-    --default-font: 'Minecraft', sans-serif; /* Vaikimisi kirjatüüp */
+    --default-font: 'Minecraft', sans-serif; /* Vaikimisi kirjatüüp (kui Minecraft ei lae, võetakse sans-serif) */
     --standart-gap: 10px;               /* Standardne vahe elementide vahel */
     --standart-font-size: 20px;         /* Standardne teksti suurus */
     --button-width: 400px;              /* Standardne nupu laius */
@@ -37,7 +37,7 @@
 * {
     margin: 0;                          /* Eemaldab brauseri vaikimisi välisvahed */
     padding: 0;                         /* Eemaldab brauseri vaikimisi sisevahed */
-    box-sizing: border-box;             /* Hoiab äärised ja sisevahed elemendi määratud laiuse sees */
+    box-sizing: border-box;             /* Arvutab äärised ja sisevahed määratud laiuse sisse, et kastid ei veniks laiemaks */
     font-family: var(--default-font);
     text-shadow: 2px 2px 0px var(--shadow-color); /* Lisab igale tekstile tumeda varju (2px paremale, 2px alla) */
 }
@@ -55,11 +55,11 @@ html {
 
 /* Keha (body) seadistused */
 body {
-    min-height: 100vh;                  /* 100vh = 100% ekraani nähtavast kõrgusest */
-    padding-top: var(--header-height);  /* Jätab ruumi fikseeritud päisele, et sisu ei jääks selle alla peitu */
+    min-height: 100vh;                  /* 100vh = 100% ekraani nähtavast kõrgusest (Viewport Height) */
+    padding-top: var(--header-height);  /* Kuna ülemine päis on ekraanile kinnitatud (fixed), lükkame sisu täpselt päise kõrguse võrra allapoole, et algus ei jääks päise alla peitu */
     display: flex;                      /* Flexbox paigutus: lubab sisu lihtsalt üksteise alla või kõrvale laduda */
-    flex-direction: column;             /* Laob peamised plokid (päis ja sisu) üksteise alla veergu */
-    position: relative;
+    flex-direction: column;             /* Laob peamised plokid üksteise alla veergu */
+    position: relative;                 /* Loob tugipunkti elementidele, mida positsioneeritakse lehe suhtes */
 }
 
 /* Üldine lingi (<a>), esiletõstetud teksti (<b>) ja lõigu (<p>) stiil */
@@ -76,7 +76,8 @@ b {
 p {
     width: 100%;
     max-width: 640px;                   /* Piirab teksti laiuse täpselt sama laiaks nagu sildikast */
-    margin: 20px auto 0 auto;           /* "auto" vasakul ja paremal lükkab tekstiploki täpselt ekraani keskele */
+    /* 4 väärtust kellaosuti suunas: üles 20px, paremale auto, alla 0, vasakule auto (auto keskendab ploki) */
+    margin: 20px auto 0 auto;
     font-size: var(--standart-font-size);
     color: var(--text-color);
     text-align: center;
@@ -85,7 +86,7 @@ p {
 
 
 /* ====================================================================================
-   2. KORDUVATE ELEMENTIDE VORMISTUS (NUPUD JA SISENDVÄLJAD)
+2. KORDUVATE ELEMENTIDE VORMISTUS (NUPUD JA SISENDVÄLJAD)
    ================================================================================ */
 
 /* Ühtne nupu stiil */
@@ -96,13 +97,13 @@ p {
     margin: 0 auto;
     width: 100%;
     max-width: var(--button-width);
-    min-height: var(--button-height);
+    min-height: var(--button-height);   /* min-height (mitte kindel height) lubab nupul kõrgemaks kasvada, kui tekst murdub kahele reale */
     padding: 12px 24px;
     border: none;
-    border-radius: 0;
+    border-radius: 0;                   /* Hoiab nurgad teravana (0px ümardust) */
     font-size: var(--standart-font-size);
     color: var(--heading-color);
-    /* Venitab nupu taustapildi täpselt 100% laiuseks ja 100% kõrguseks vastavalt nupu suurusele */
+    /* Paigutab taustapildi keskele ja venitab selle täpselt 100% laiuseks ning 100% kõrguseks */
     background: url("../pildid/nupp.png") no-repeat center / 100% 100%;
     cursor: pointer;                    /* Muudab hiirekursori nupu kohal käekujuliseks */
 }
@@ -131,14 +132,14 @@ p {
     background-size: auto;
     image-rendering: pixelated;
     border: 3px solid;
-    /* Neli värvi järjekorras: ülemine, parem, alumine, vasak (tekitab 3D sügavuse efekti) */
+    /* 4 värvi kellaosuti suunas (üles, paremale, alla, vasakule): tume ülal/vasakul ja hele all/paremal loob "sisse vajutatud" 3D-efekti */
     border-color: #5c4731 #e5c198 #e5c198 #5c4731;
-    outline: none;                      /* Eemaldab brauseri sinise/valge raami kasti ümbert klikkimisel */
-    -moz-appearance: textfield;         /* Peidab numbrivälja üles-alla nooled Firefoxis */
-    appearance: textfield;
+    outline: none;                      /* Eemaldab brauseri vaikimisi helendava raami kasti ümbert klikkimisel */
+    -moz-appearance: textfield;         /* "-moz-" on Firefoxi erieesliide: peidab numbrivälja üles-alla nooled Firefoxis */
+    appearance: textfield;              /* Ütleb brauserile, et näitaks numbrivälja nagu tavalist tekstikasti */
 }
 
-/* Peidab numbrivälja üles-alla nooled Chrome'is, Edge'is ja Safaris */
+/* "-webkit-" sihib Chrome'i, Edge'i ja Safarit; topeltkoolon (::) pääseb ligi sisendvälja sisemistele noolenuppudele */
 .mc-input::-webkit-outer-spin-button,
 .mc-input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -154,19 +155,19 @@ p {
 /* :focus rakendub siis, kui kast on aktiivne (kasutaja kirjutab sinna sisse) */
 .mc-input:focus {
     filter: brightness(1.1);
-    border-color: var(--white) #000000 #000000 var(--white); /* Vahetab 3D-raami värvid ringi */
+    border-color: var(--white) #000000 #000000 var(--white); /* Vahetab 3D-raami värvid ringi, et aktiivne kast esile tuleks */
 }
 
 
 /* ====================================================================================
-   5. SISUALA, PEALKIRJAD JA SILDI KAARDID
+5. SISUALA, PEALKIRJAD JA SILDI KAARDID
    ================================================================================ */
 
 .sisu {
-    flex: 1;                            /* Võtab enda alla kogu ülejäänud laiuse */
+    flex: 1;                            /* Flexboxis tähendab "flex: 1", et see kast venib ja täidab kogu vaba ruumi */
     width: 100%;
     padding: 30px 24px;
-    max-width: 1100px;
+    max-width: 1100px;                  /* Ei lase sisul ülilaiadel monitoridel liiga laiali valguda */
     margin: 0 auto;
 }
 
@@ -176,7 +177,8 @@ h1 {
     text-align: center;
     color: var(--white);
     text-shadow: 3px 3px 0px var(--shadow-color);
-    scroll-margin-top: 120px;            /* Jätab ankur-lingiga (#kalkulaator) pealkirjani hüpates ruumi fikseeritud päise alla */
+    /* Väga oluline fikseeritud päisega: ankur-lingiga (#kalkulaator) hüpates peatub kerimine 120px enne ekraani ülaserva, et päis pealkirja ära ei kataks */
+    scroll-margin-top: 120px;
 }
 
 h2 {
@@ -184,7 +186,8 @@ h2 {
     margin-bottom: 15px;
     color: var(--heading-color);
     text-align: center;
-    scroll-margin-top: 120px;            /* Jätab ankur-lingiga (#selgitus) pealkirjani hüpates ruumi fikseeritud päise alla */
+    /* Peatab ankur-lingiga (#selgitus) kerimise 120px enne ekraani ülaserva, et pealkiri jääks päise alt nähtavale */
+    scroll-margin-top: 120px;
 }
 
 /* Sildi kast: samasugune puittekstuur ja raam nagu sisendkastidel, fikseeritud proportsiooniga */
@@ -207,7 +210,7 @@ h2 {
 .punktid-rida {
     display: flex;
     flex-direction: row;                /* Paigutab Alguskoha ja Sihtkoha tulbad kõrvuti */
-    flex-wrap: wrap;                    /* Kui ekraan on kitsas, kukub teine tulp automaatselt esimese alla */
+    flex-wrap: wrap;                    /* Kui ekraan on kitsas, kukub teine tulp automaatselt esimese alla järgmisele reale */
     gap: 30px;
     justify-content: center;
 }
@@ -219,7 +222,7 @@ h2 {
     gap: var(--standart-gap);
 }
 
-/* Koondab ühe koordinaadi sisendvälja ja sildi */
+/* Koondab ühe koordinaadi sisendvälja ja sildi (nt X1 kasti ja sildi "X1:") ühte väiksesse veergu */
 .input-rida {
     display: flex;
     flex-direction: column;
@@ -240,19 +243,20 @@ h2 {
 
 
 /* ====================================================================================
-   6. DISAIN, MIS SOBIB KA VÄIKSEMATELE EKRAANIDELE (RESPONSIIVNE DISAIN)
+6. DISAIN, MIS SOBIB KA VÄIKSEMATELE EKRAANIDELE (RESPONSIIVNE DISAIN)
    ================================================================================ */
 
-/* @media reeglid rakenduvad siis, kui ekraani laius on 769px–1100px ja rõhtpaigutus */
+/* Sõna "and" tähendab, et KÕIK tingimused peavad korraga kehtima:
+   ekraani laius on 769px kuni 1100px JA seade on rõhtasendis (landscape, nt tahvelarvuti külili) */
 @media screen and (max-width: 1100px) and (min-width: 769px) and (orientation: landscape) {
 
     body {
-        padding-top: 190px;             /* Suurendab ülemist vahet, kui päis muutub kahekorruseliseks */
+        padding-top: 190px;             /* Suurendab ülemist vahet, sest selles vaates murdub päis kahekorruseliseks */
     }
 
     h1,
     h2 {
-        scroll-margin-top: 205px;        /* Hoia ankur-lingi sihtpunktid kõrgema päise alt nähtaval */
+        scroll-margin-top: 205px;        /* Suurendab ankur-lingi varu vastavalt kõrgemale päisele */
     }
 
     .nupp {
@@ -262,15 +266,15 @@ h2 {
     }
 }
 
-/* Rakendub telefonidele (laius kuni 768px) või püstiasendis (portrait) ekraanidele */
+/* Koma (,) tähendab siin "VÕI": reeglid rakenduvad, kui ekraan on kitsam kui 768px VÕI seade on püstiasendis (portrait) */
 @media (max-width: 768px), (orientation: portrait) {
 
     body {
-        padding-top: var(--mobile-header-height); /* Kohandab ülemise vahe mobiilipäise kõrgusega */
+        padding-top: var(--mobile-header-height); /* Kohandab ülemise vahe väiksema mobiilipäise kõrgusega */
     }
 
     h1,
     h2 {
-        scroll-margin-top: 90px;        /* Hoia ankur-lingi sihtpunktid mobiilipäise alt nähtaval */
+        scroll-margin-top: 90px;        /* Kohandab ankur-lingi varu madalama mobiilipäise järgi */
     }
 }
