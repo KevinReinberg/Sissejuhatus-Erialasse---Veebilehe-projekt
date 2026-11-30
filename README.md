@@ -47,7 +47,7 @@ Veebisait on koostatud kasutamiseks ka mobiilseadmetel ja eri proportsioonidega 
 
 # GitHub
 
-Projektis on meil kõigil *oma haru*, kus paneme meie poolt tehtud **muudatused** ning pärast paneme need kõik kokku *"main"* harusse. **Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.**
+Projektis on igal liikmel *oma haru*, kuhu lähevad enda tehtud **muudatused** ning pärast liidetakse kõik kokku *Main* harusse. **Tegime nii, et igaüks saaks paremini katsetada Gitiga töötamist.**
 
 # AI kasutus
 
