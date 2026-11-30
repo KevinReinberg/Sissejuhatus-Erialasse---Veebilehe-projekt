@@ -44,4 +44,4 @@ Projektis on meil kõigil *oma haru*, kus paneme meie poolt tehtud **muudatused*
 # AI kasutus
 
 Projektis on kasutatud *Gemini ja ChatGPT* tehisintellekte **koodi parema mõistmiseks ja õppimiseks**. 
-**Kogu kood (välja arvatud JS, mis on kopeeritud Internetist) on meie poolt kirjutatud ja kõik ideed ja implementatsioonid tegime ise (+ interneti abimaterjalid).**
+**Kogu kood (välja arvatud JS, mis on kopeeritud Internetist või tehtud koostöös tehisintellektiga) on meie poolt kirjutatud ja kõik ideed ja implementatsioonid tegime ise (+ interneti abimaterjalid).**

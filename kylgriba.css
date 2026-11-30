@@ -2,7 +2,7 @@
    ÜHINE PÄIS (HEADER), NAVIGATSIOON JA KÜLGRIBA
    ================================================================================ */
 
-/* Lisab kõigile elementidele terava 2px nihkega tekstivarju, et tekst eristuks kirjust taustast (parandatud: - -> *) */
+/* Lisab kõigile elementidele terava 2px nihkega tekstivarju, et tekst eristuks kirjust taustast */
 * {
     text-shadow: 2px 2px 0px #1e1e1e; /* 2px paremale, 2px alla, 0px hajutust, tumehall värv */
 }
@@ -150,42 +150,91 @@ html {
    PÄISE JA KÜLGRIBA RESPONSIIVSUS (KOHANDUMINE ERINEVATE EKRAANIDEGA)
    ================================================================================ */
 
-/* Tahvelarvutid ja keskmise laiusega ekraanid rõhtpaigutuses (välistab madalad telefoniekraanid) */
-@media screen and (max-width: 1100px) and (min-width: 769px) and (min-height: 501px) and (orientation: landscape) {
-    /* Paigutab päise elemendid üksteise alla ja kohandab tausta */
+/* Välja suumimisel (nt 25%–50% zoom, virtuaalne laius > 1536px): suurendab päist,
+   külgriba ja kirjasuurust proportsionaalselt, samas kui 100% (default) jääb samaks */
+@media screen and (min-width: 1537px) {
     .header_taust {
-        flex-direction: column; /* Logo üles, nupud selle alla */
-        height: auto; /* Kõrgus kohandub vastavalt sisule */
-        padding: 15px 20px; /* Sisemine polsterdus */
-        gap: 15px; /* Vahe logo ja nuppude vahel */
-        background-repeat: repeat; /* Kordab taustapilti ka vertikaalselt, kuna päis on kõrgem */
+        height: clamp(104px, 6.8vw, 195px);
+        background-size: auto 100%;
+        gap: clamp(40px, 2.6vw, 75px);
     }
 
-    /* Nihutab külgriba allapoole, et see ei jääks kõrgema päise alla */
-    .kylgriba {
-        top: 190px; /* Algab 190px kõrguselt */
-        height: calc(100vh - 190px); /* Uus kõrgus */
-        max-height: calc(100dvh - 190px);
+    .logo {
+        width: clamp(60px, 4vw, 115px);
+        height: clamp(60px, 4vw, 115px);
     }
 
-    /* Tsentreerib päise nupud */
     .nav-ala {
-        justify-content: center;
-        gap: 10px;
+        gap: clamp(20px, 1.3vw, 38px);
     }
 
-    /* Kohandab päise nuppude laiust ja kirjasuurust */
     .nav-ala .link {
-        width: 90vw; /* Laius 90% ekraanist */
-        max-width: var(--button-width, 400px); /* Maksimaalne laius 400px */
-        font-size: 16px; /* Veidi väiksem tekst */
+        font-size: clamp(18px, 1.15vw, 34px);
+        padding: clamp(16px, 1.05vw, 30px) clamp(32px, 2.1vw, 60px);
     }
 
-    /* Kohandab külgriba nuppude teksti */
+    .kylgriba {
+        top: clamp(104px, 6.8vw, 195px);
+        height: calc(100vh - clamp(104px, 6.8vw, 195px));
+        max-height: calc(100dvh - clamp(104px, 6.8vw, 195px));
+        width: clamp(230px, 15vw, 420px);
+        margin-left: calc(-1 * clamp(230px, 15vw, 420px));
+        background-size: clamp(100px, 6.5vw, 190px) clamp(100px, 6.5vw, 190px);
+        padding: clamp(30px, 2vw, 55px) clamp(20px, 1.3vw, 36px);
+    }
+
+    .kylgriba ul {
+        gap: clamp(30px, 2vw, 55px);
+    }
+
     .kylg_link {
-        font-size: 14px; /* Väiksem tekst */
-        word-break: normal; /* Tavapärane sõnamurdmine */
-        overflow-wrap: normal;
+        font-size: clamp(18px, 1.15vw, 34px);
+        padding: clamp(12px, 0.8vw, 22px) clamp(10px, 0.7vw, 20px);
+    }
+}
+
+/* Sisse suumimisel üle 130% (virtuaalne laius 769px–1180px): hoiab päise ühel real
+   ja madalana, et päis ei kataks sisu ja külgriba algaks täpselt päise alt */
+@media screen and (max-width: 1180px) and (min-width: 769px) {
+    .header_taust {
+        flex-direction: row; /* Hoiab logo ja nupud ühel real */
+        height: 82px; /* Kompaktne kõrgus */
+        padding: 0 14px; /* Väiksem külgvahe */
+        gap: 16px; /* Väiksem vahe logo ja nuppude vahel */
+        background-size: auto 100%; /* Täidab päise tausta ühtlaselt alumise ääriseni */
+    }
+
+    .logo {
+        width: 48px; /* Veidi väiksem logo */
+        height: 48px;
+    }
+
+    .nav-ala {
+        flex-wrap: nowrap; /* Ei lase nuppudel kahele reale murduda */
+        gap: 10px; /* Kompaktsem vahe nuppude vahel */
+    }
+
+    .nav-ala .link {
+        font-size: 15px; /* Mahub paremini ühele reale */
+        padding: 10px 18px; /* Kompaktsem sisemine ruum */
+    }
+
+    .kylgriba {
+        top: 82px; /* Algab täpselt 82px kõrguse päise alt */
+        height: calc(100vh - 82px);
+        max-height: calc(100dvh - 82px);
+        width: 190px; /* Veidi kitsam külgriba, et sisule jääks ruumi */
+        margin-left: -190px; /* Peidetud olekus täpselt oma laiuse võrra vasakul */
+        padding: 20px 12px;
+    }
+
+    .kylgriba ul {
+        gap: 18px;
+    }
+
+    .kylg_link {
+        font-size: 15px;
+        padding: 10px 8px;
     }
 }
 

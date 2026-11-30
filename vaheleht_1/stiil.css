@@ -15,7 +15,7 @@
 /* Teeme fondifaili brauserile kättesaadavaks nimega "Minecraft". */
 @font-face {
     font-family: "Minecraft"; /* Selle nime abil saame fonti allpool kasutada. */
-    src: url("minecraft.ttf"); /* Fondifail asub stiil.css-iga samas kaustas. */
+    src: url("../minecraft.ttf"); /* Fondifail asub stiil.css-iga samas kaustas. */
     font-weight: normal; /* See fail kirjeldab tavalise paksusega kirja. */
     font-style: normal; /* See fail kirjeldab püstkirja, mitte kaldkirja. */
 }
@@ -40,7 +40,7 @@ body {
 .leht {
     display: flex; /* Paigutame selle elemendi otsesed lapsed kõrvuti. */
     min-height: 100vh; /* Vähemalt brauseri vaateala kõrgune; pikema sisuga saab kõrgemaks kasvada. */
-    background-image: url("pildid/cobblestone.png"); /* Pilt asub CSS-i kõrval olevas pildid-kaustas. */
+    background-image: url("../pildid/cobblestone.png"); /* Pilt asub CSS-i kõrval olevas pildid-kaustas. */
     background-repeat: repeat; /* Kordame pilti mõlemas suunas, et kogu taust oleks kaetud. */
     background-size: 160px 160px; /* Ühe korduva taustapildi laius ja kõrgus. */
     background-position: left top; /* Taustamuster algab elemendi vasakust ülanurgast. */
@@ -65,7 +65,7 @@ body {
 
 /* Tekstiala ümbritsev tellistest taust. */
 .sisu {
-    background-image: url("pildid/brick.png"); /* Tellisetekstuuri fail. */
+    background-image: url("../pildid/brick.png"); /* Tellisetekstuuri fail. */
     background-repeat: repeat; /* Kordame tekstuuri horisontaalselt ja vertikaalselt. */
     background-size: 160px 160px; /* Ühe tekstuuripildi mõõtmed. */
     padding: 32px; /* Jätame sisule igast servast 32 pikslit ruumi. */

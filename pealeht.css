@@ -2,7 +2,7 @@
    1. ROOT-MUUTUJAD, LÄHTESTAMINE (RESET) JA ÜLDSTIILID
    ================================================================================
    See sektsioon määrab lehe üldised baasväärtused, fondid, värvimuutujad ja nullib
-   brauseri vaikimisi varud (margin/padding).
+   brauseri vaikimisi veerised (margin/padding).
    ================================================================================ */
 
 /* Imporditakse Minecrafti stiilis kirjatüüp kohalikust fondifailist */
@@ -15,7 +15,7 @@
 
 /* CSS-muutujad kogu veebilehe värvide ja mõõtude jaoks */
 :root {
-    --text-color: #dddddd;          /* Põhiteksti hele hall värv */
+    --text-color: #dddddd;          /* Põhiteksti helehall värv */
     --heading-color: #2da32d;       /* Pealkirjade ja nuppude roheline värv */
     --accent-color: #7cfc00;        /* Esiletõstetud teksti ere roheline toon */
     --link-color: #80c0ff;          /* Jaluse ja allikate linkide helesinine värv */
@@ -32,12 +32,12 @@
     --mobile-header-height: 74px;   /* Kitsama ekraani päise kõrgus */
 }
 
-/* Üldine nullimine ja kastikujundus (parandatud selektor: - -> *) */
+/* Üldine nullimine ja kastikujundus */
 * {
     margin: 0; /* Eemaldab kõigi elementide vaikimisi välised veerised */
     padding: 0; /* Eemaldab kõigi elementide vaikimisi sisemised vahed */
     box-sizing: border-box; /* Arvutab laiuse ja kõrguse sisse ka padding'u ja border'i */
-    text-shadow: 2px 2px 0px var(--shadow-color); /* Lisab terava tumeda tekstivarju */
+    text-shadow: 2px 2px 0px var(--shadow-color); /* Lisab kõigile tekstidele terava tumeda tekstivarju */
 }
 
 /* Kogu dokumendi taust ja baasfont */
@@ -45,16 +45,16 @@ html {
     font-family: var(--default-font); /* Rakendab kogu lehele Minecrafti fondi */
     color: var(--text-color); /* Põhiteksti värv */
     background: url("pildid/kivi.jpg") repeat 0 0 / 128px 128px; /* Korduv kivitaust 128x128px ruutudena */
-    image-rendering: pixelated; /* Säilitab piksligraafika teravuse */
+    image-rendering: pixelated; /* Säilitab piksligraafika teravuse suumimisel ja skaleerimisel */
 }
 
 /* Vertikaalne paigutus, mis hoiab jaluse allservas */
 body {
-    min-height: 100vh; /* Vähemalt terve ekraani kõrgune */
+    min-height: 100vh; /* Tagab, et body on vähemalt terve ekraani kõrgune */
     display: flex; /* Paindlik paigutus */
-    flex-direction: column; /* Elemendid üksteise all vertikaalselt */
+    flex-direction: column; /* Elemendid paigutuvad üksteise alla vertikaalselt */
     position: relative; /* Võimaldab absoluutselt positsioneeritud lastelemente paigutada body suhtes */
-    padding-bottom: 90px; /* Jätab lehe alla ruumi, et sisu ei jääks jaluse alla */
+    padding-bottom: 110px; /* Jätab lehe alla ruumi, et sisu ei jääks jaluse alla */
 }
 
 /* Üldine linkide stiil */
@@ -66,20 +66,23 @@ a {
 
 /* ====================================================================================
    2. KORDUVATE ELEMENTIDE VORMISTUS (NUPUD)
+   ================================================================================
+   Ühtne Minecrafti stiilis nuppude ja otsinguvälja kujundus.
    ================================================================================ */
 
 /* Standardne Minecrafti stiilis nupp */
 .nupp {
     display: flex; /* Võimaldab sisu keskele joondada */
-    align-items: center; /* Vertikaalselt keskele */
-    justify-content: center; /* Horisontaalselt keskele */
-    width: var(--button-width); /* Laius 400px */
-    height: var(--button-height); /* Kõrgus 60px */
+    align-items: center; /* Joondab vertikaalselt keskele */
+    justify-content: center; /* Joondab horisontaalselt keskele */
+    width: var(--button-width); /* Nupu standardlaius (400px) */
+    height: var(--button-height); /* Nupu standardkõrgus (60px) */
     border: none; /* Eemaldab vaikimisi äärise */
     font-size: var(--standart-font-size); /* Kirja suurus 18px */
     color: var(--heading-color); /* Roheline tekst */
     background: url("pildid/nupp.png") no-repeat center / 100% 100%; /* Venitab nupupildi täpselt nupu mõõtu */
     cursor: pointer; /* Käekujuline kursor */
+    overflow: hidden; /* Hoiab nupusisu nupu piirides */
 }
 
 /* Kerge heleduse tõus hiirega nupu kohal liikudes */
@@ -90,9 +93,11 @@ a {
 
 /* ====================================================================================
    3. PEALEHE PÄIS (pealeht.html)
+   ================================================================================
+   Murupõhjaline päis, mis kuvatakse pealehel (ei rakendu .header_taust päisele).
    ================================================================================ */
 
-/* Pealehe murutaustaga päis (ei rakendu .header_taust päisele) */
+/* Pealehe murutaustaga päis */
 header:not(.header_taust) {
     display: flex; /* Paigutab päise sisu */
     align-items: center; /* Joondab vertikaalselt keskele */
@@ -118,11 +123,13 @@ b {
 
 /* ====================================================================================
    5. ALLIKATE LEHE SISU (allikad.html)
+   ================================================================================
+   Allikate loetelu paigutus, pealkirjade ankur-lingid ja pikemate URL-ide murdmine.
    ================================================================================ */
 
 /* Allikate loetelu põhikonteiner */
 .allikate-sisu {
-    margin-top: var(--header-height);   /* Jätab ruumi fikseeritud päisele */
+    margin-top: var(--header-height); /* Jätab ruumi fikseeritud päisele */
     line-height: 1.6; /* Ridade vahe loetavuse parandamiseks */
     display: flex; /* Vertikaalne plokkpaigutus */
     flex-direction: column; /* Allikate plokid üksteise all */
@@ -138,28 +145,28 @@ b {
     gap: 12px; /* Vahe grupi elementide vahel */
 }
 
-/* Teema pealkiri/ankur-link */
+/* Teema pealkiri / ankur-link */
 .leht {
-    display: inline-block; /* Võimaldab määrata margin/padding ja ankur-nihke */
+    display: inline-block; /* Võimaldab määrata mõõtmeid ja ankur-nihke */
     width: fit-content; /* Laius täpselt nii suur kui tekst */
-    font-size: var(--standart-font-size); /* 18px */
+    font-size: var(--standart-font-size); /* Kirja suurus */
     color: var(--heading-color); /* Roheline värv */
     scroll-margin-top: calc(var(--header-height) + 16px); /* Puhver päise alla jäämise vältimiseks ankruga liikumisel */
 }
 
-a.leht{
+a.leht {
     text-decoration: underline; /* Allajoonitud */
 }
 
 /* Teema pealkirja heledamaks muutmine hiirega peale liikudes */
-a.leht:hover{
+a.leht:hover {
     filter: brightness(1.15);
 }
 
 /* Individuaalsed allikaread */
 .allika-plokk .link {
     padding-left: 16px; /* Nihutab allikarea veidi sissepoole */
-    font-size: var(--standart-font-size); /* 18px */
+    font-size: var(--standart-font-size); /* Kirja suurus */
     line-height: 1.6; /* Reavahe */
     color: var(--white); /* Valge tekst */
 }
@@ -180,6 +187,8 @@ a.leht:hover{
 
 /* ====================================================================================
    6. PEALEHE SISU JA PAIGUTUS (pealeht.html)
+   ================================================================================
+   Pealehe plokkide paigutus nii, et vahed ja üldine ülesehitus jääksid paika.
    ================================================================================ */
 
 /* Pealehe kolm peamist plokki samal vertikaalsel joonel */
@@ -192,11 +201,11 @@ a.leht:hover{
 
 /* Otsingu sisendväli paremal servas */
 .otsing input {
-    right: 20px; /* 20px paremast servast */
-    padding-left: 10px; /* Sisemine vasak vahe enne teksti */
+    right: 20px; /* Kaugus paremast servast */
+    padding: 0 12px; /* Sisemine vahe vasakul ja paremal */
     color: var(--white); /* Sisestatava teksti värv */
     font-family: var(--default-font); /* Minecrafti font */
-    font-size: var(--standart-font-size); /* 18px */
+    font-size: var(--standart-font-size); /* Kirja suurus 18px */
     cursor: text; /* Tekstikursor */
 }
 
@@ -204,10 +213,10 @@ a.leht:hover{
 .otsing input::placeholder {
     color: rgb(197, 196, 196); /* Heledam hall kohatäitetekst */
     font-family: var(--default-font); /* Sama font mis sisendil */
-    font-size: var(--standart-font-size); /* Sama kirjasuurus */
+    font-size: var(--standart-font-size); /* Sama kirjasuurus 18px */
 }
 
-/* Õpetuste nimekiri vasakul servas */
+/* Õpetuste nimekiri vasakul servas (esialgne paigutus) */
 .tutorial {
     left: 20px; /* 20px vasakust servast */
 }
@@ -227,6 +236,7 @@ a.leht:hover{
     left: 50%; /* Nihutab vasaku serva lehe keskele */
     transform: translateX(-50%); /* Tsentreerib ploki täpselt keskele */
     align-items: center; /* Joondab sisu keskele */
+    padding-bottom: 90px; /* Lisaruum all, et alumised commit-nupud ei kattuks jalusega */
 }
 
 /* Muudatuste loendi joondus ja laius */
@@ -237,21 +247,20 @@ a.leht:hover{
 
 /* Muudatuste nupu sisemine horisontaalne varu */
 .muudatused li.nupp {
-    padding: 0 15px;
+    padding: 0 10px;
 }
 
-/* Pikemate commit-sõnumite kärpimine kolmikpunktiga (...), et need nupust välja ei ulatuks */
+/* Pikemate commit-sõnumite kärpimine kolmikpunktiga (...), et algus ei lõikuks ära */
 .muudatused li.nupp a {
     color: var(--white); /* Valge tekst */
+    display: block; /* Vajalik, et text-overflow: ellipsis töötaks ilma vasakut serva ära lõikamata */
     width: 100%; /* Täidab nupu laiuse */
-    height: 100%; /* Täidab nupu kõrguse */
-    display: flex; /* Võimaldab keskele joondada */
-    align-items: center; /* Vertikaalselt keskele */
-    justify-content: center; /* Horisontaalselt keskele */
+    line-height: var(--button-height); /* Tsentreerib teksti vertikaalselt nupu keskele */
+    text-align: center; /* Tsentreerib teksti horisontaalselt */
     white-space: nowrap; /* Ühel real */
     overflow: hidden; /* Peidab üleliigse teksti */
     text-overflow: ellipsis; /* Lisab lõppu "..." kui tekst ei mahu */
-    padding: 0 15px; /* Sisemine vahe külgedel */
+    padding: 0 8px; /* Sisemine vahe külgedel */
 }
 
 /* Laadimis- ja veateate stiil muudatuste nimekirjas */
@@ -262,29 +271,33 @@ a.leht:hover{
 
 /* Allikate nupp vasakus allnurgas */
 .allikad {
-    position: absolute; /* Kinnitatud lehe sisu suhtes */
-    bottom: 20px; /* 20px allservast */
-    left: 20px; /* 20px vasakust servast */
+    position: fixed; /* Püsib all vasakus nurgas ka suumimisel ja kerimisel */
+    bottom: 20px; /* Kaugus allservast */
+    left: 20px; /* Kaugus vasakust servast */
     display: flex;
+    z-index: 2;
 }
 
 
 /* ====================================================================================
    7. JALUS (FOOTER)
+   ================================================================================
+   Fikseeritud jalus paremas allnurgas.
    ================================================================================ */
 
 /* Fikseeritud jalus paremas allnurgas */
 footer {
     position: fixed; /* Püsib ekraani paremas allnurgas ka kerimisel */
-    bottom: 20px; /* 20px allservast */
-    right: 20px; /* 20px paremast servast */
-    font-size: var(--standart-font-size); /* 18px */
+    bottom: 20px; /* Kaugus allservast */
+    right: 20px; /* Kaugus paremast servast */
+    font-size: var(--standart-font-size); /* Kirja suurus 18px */
+    z-index: 2;
 }
 
 /* Jaluse linkide grupp */
 .nav_lingid {
     display: flex; /* Lingid kõrvuti */
-    gap: 2em; /* Vahe linkide vahel (2x jooksva fondi suurus) */
+    gap: 2em; /* Vahe linkide vahel */
 }
 
 /* Jaluse lingi värv */
@@ -299,11 +312,69 @@ footer a:hover {
 
 
 /* ====================================================================================
-   8. RESPONSIIVNE DISAIN (MOBIIL JA KITSAD EKRAANID)
+   8. RESPONSIIVNE DISAIN (VÄLJA SUUMIMINE / LAIAD EKRAANID, SISSE SUUMIMINE JA MOBIIL)
    ================================================================================ */
 
-/* Kitsamatel ekraanidel (kuni 1100px) läheb paigutus absoluutselt positsioneeritult üle voogavaks */
-@media screen and (max-width: 1100px) {
+/* Välja suumimisel (nt 25%–50% zoom, virtuaalne laius > 1536px): suurendab nuppe,
+   kirja ja suurtel laiustel taustamustrit, samas kui 100% (default) jääb samaks */
+@media screen and (min-width: 1537px) {
+    header:not(.header_taust) {
+        min-height: clamp(140px, 9vw, 280px);
+    }
+
+    h1 {
+        font-size: clamp(32px, 2.2vw, 68px);
+    }
+
+    .tutorial,
+    .otsing input,
+    .muudatused {
+        top: clamp(170px, 11vw, 340px);
+    }
+
+    .nupp,
+    .otsing input,
+    .muudatused .nupp,
+    .allikad .nupp {
+        width: clamp(400px, 24vw, 820px);
+        height: clamp(60px, 3.8vw, 125px);
+        font-size: clamp(18px, 1.15vw, 36px);
+    }
+
+    .otsing input::placeholder {
+        font-size: clamp(18px, 1.15vw, 36px);
+    }
+
+    .muudatused li.nupp a {
+        line-height: clamp(60px, 3.8vw, 125px);
+    }
+
+    footer {
+        font-size: clamp(18px, 1.15vw, 36px);
+    }
+}
+
+/* Väga suure välja suumimise korral (nt 25% zoom, virtuaalne laius >= 2200px)
+   suurendab kivitausta ruute, et muster ei jääks liiga tihedaks */
+@media screen and (min-width: 2200px) {
+    html {
+        background-size: 256px 256px;
+    }
+}
+
+/* Sisse suumimisel (virtuaalne laius 1121px–1420px): hoiab nupu laiuse vähemalt
+   320px, et tekst ei kukuks nupust välja */
+@media screen and (max-width: 1420px) and (min-width: 1121px) {
+    .nupp,
+    .otsing input,
+    .muudatused .nupp,
+    .allikad .nupp {
+        width: max(320px, calc((100vw - 100px) / 3));
+    }
+}
+
+/* Kitsamatel ekraanidel ja suuremal zoomil (kuni 1120px) läheb paigutus üheveeruliseks */
+@media screen and (max-width: 1120px) {
     /* Pealehe päis muutub vertikaalseks */
     header:not(.header_taust) {
         flex-direction: column;
@@ -333,10 +404,10 @@ footer a:hover {
     .allikad .nupp {
         font-size: 14px; /* Väiksem font */
         width: 90vw; /* 90% ekraani laiusest */
-        max-width: var(--button-width); /* Kuid mitte üle 400px */
+        max-width: var(--button-width); /* Kuid mitte üle standardlaiuse */
     }
 
-    /* Õpetuste linkide kirjasuurus kitsamal ekraanil */
+    /* Õpetuste linkide kirjasuurus kitsamal ekraanil (esialgne reegel) */
     .tutorial a,
     .tutorial li a {
         font-size: 14px;

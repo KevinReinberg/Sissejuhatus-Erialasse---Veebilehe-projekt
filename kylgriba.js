@@ -10,3 +10,5 @@ if (menuToggle && sidebar) {
         sidebar.classList.toggle("active");
     });
 }
+
+// Kood valmis koostöös Erik Polyanskiy ja Google Gemini ning veebimaterjalid allikates

@@ -181,3 +181,5 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 });
+
+// Kood valmis koostöös Erik Polyanskiy ja Google Gemini ning veebimaterjalid allikates
