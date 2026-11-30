@@ -7,11 +7,11 @@ Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko*
 
 Igaüks korraldab oma lehekülje *HTML*, *CSS* ja *JS* koodi: 
 
-*Erik*: **pealehe**;
+*Erik*: **pealeht**;
 
-*Laurits*: **tutvustava vahelehe**;
+*Laurits*: **satiiriline tutvustav vaheleht**;
 
-*Kevin*: **kalkulaatori vahelehe**.
+*Kevin*: **kalkulaatori vaheleht**.
 
 Jaotus on selline, et igaüks saaks harjutada veebilehe loomist. Lõpuks tuleb kokku **ühtne veebisait**.
 Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
