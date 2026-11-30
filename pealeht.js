@@ -115,8 +115,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 const autor = commitObj.commit.author.name;
                 const commitUrl = commitObj.html_url;
 
-                /* Lühendab pika commit'i sõnumi, et see mahuks nupu sisse */
+                /* Lühendab pika commit'i sõnumi ja autori nimi, et see mahuks nupu sisse */
                 const lühikeSõnum = sõnum.length > 18 ? sõnum.substring(0, 15) + "..." : sõnum;
+                const lühikeAutor = autor.length > 10 ? autor.substring(0, 9) + "..." : autor;
                 /* lisab nuppu klassi commitidele */
                 const li = document.createElement("li");
                 li.className = "nupp";
@@ -124,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const a = document.createElement("a");
                 a.href = commitUrl;
                 a.target = "_blank";
-                a.textContent = `${lühikeSõnum} (${autor})`;
+                a.textContent = `${lühikeSõnum} (${lühikeAutor})`;
                 /*lisab lingid listisse */
                 li.appendChild(a);
                 commitideKast.appendChild(li);

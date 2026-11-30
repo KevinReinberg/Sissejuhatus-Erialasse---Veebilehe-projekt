@@ -142,14 +142,17 @@ b {
 .leht {
     display: inline-block; /* Võimaldab määrata margin/padding ja ankur-nihke */
     width: fit-content; /* Laius täpselt nii suur kui tekst */
-    text-decoration: underline; /* Allajoonitud */
     font-size: var(--standart-font-size); /* 18px */
     color: var(--heading-color); /* Roheline värv */
     scroll-margin-top: calc(var(--header-height) + 16px); /* Puhver päise alla jäämise vältimiseks ankruga liikumisel */
 }
 
+a.leht{
+    text-decoration: underline; /* Allajoonitud */
+}
+
 /* Teema pealkirja heledamaks muutmine hiirega peale liikudes */
-.leht:hover {
+a.leht:hover{
     filter: brightness(1.15);
 }
 
