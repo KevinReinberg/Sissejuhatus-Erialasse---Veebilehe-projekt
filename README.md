@@ -5,7 +5,9 @@ Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **peale
 
 Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko**.
 
-Igaüks korraldab oma lehekülje *HTML*, *CSS* ja *JS* koodi: *Erik*: **pealehe**, *Laurits*: **tutvustava vahelehe** ja *Kevin*: **kalkulaatori vahelehe**. Jaotus on selline, et igaüks saaks harjutada veebilehe loomist. Lõpuks tuleb kokku **ühtne veebisait**.
+Igaüks korraldab oma lehekülje *HTML*, *CSS* ja *JS* koodi: 
+
+*Erik*: **pealehe**, *Laurits*: **tutvustava vahelehe** ja *Kevin*: **kalkulaatori vahelehe**. Jaotus on selline, et igaüks saaks harjutada veebilehe loomist. Lõpuks tuleb kokku **ühtne veebisait**.
 Igal esmaspäeval korraldame kohtumisi Deltas (või vastavalt võimalustele).
 
 **Veebilehte saate külastada siin:** `https://kodu.ut.ee/~polyanskiy/projekt/pealeht.html`
