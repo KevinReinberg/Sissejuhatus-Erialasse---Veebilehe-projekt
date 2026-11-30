@@ -37,9 +37,9 @@ Praegu on *3 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 **Allikad** lehel saab leida kõik kasutatud materjalid, mis on veebisaidi koostamisel kasutatud.
 
-**"Dark Triad Opening"** Põhiosa on satiirilises võtmes tutvustus Minecrafti serveri domineerimiseks. Lehel saab lisaks *kopeerida lehekülje sisu teksti osade kaupa*.
+**Dark Triad Opening** Põhiosa on satiirilises võtmes tutvustus Minecrafti serveri domineerimiseks. Lehel saab lisaks *kopeerida lehekülje sisu teksti osade kaupa*.
 
-**"Vahemaa kalkulaator"** lehel on *JS vahemaa kalkulaator*, mis arvutab koordinadid Minecrafti **Overworldi** ja **Netheri** vahel.
+**Vahemaa kalkulaator** lehel on *JS vahemaa kalkulaator*, mis arvutab koordinadid Minecrafti **Overworldi** ja **Netheri** vahel.
 
 Kõikidel vahelehtedel on *külgriba navigatsiooniks*, mis kasutab JS-scripti
 
