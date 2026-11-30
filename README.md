@@ -29,13 +29,13 @@ Praegu on *2 vahelehte* ja *pealeht* ning ka *allikate leht*
 
 **Pealehel** on *otsingu riba* (otsib tutoriali nimes esinevate tähtede järgi) ja *"viimased muudatused"*, mis JS skripti kaudu võtab meie commit’ide sõnumid GitHubist ning paneb neid pealehele.
 
-**"Dark Triad Opening"** lehel saab *kopeerida lehe sisu teksti osade kaupa*.
+**"Dark Triad Opening"** Põhiosa on satiiriline tutvustus Minecrafti serveri domineerimiseks. Lehel saab lisaks *kopeerida lehekülje sisu teksti osade kaupa*.
 
-**"Vahemaa kalkulaator"** lehel on *JS vahemaa kalkulaator*, mis arvutab koordinadid Minecrafti **pealmaailma** ja **Netheri** vahel.
+**"Vahemaa kalkulaator"** lehel on *JS vahemaa kalkulaator*, mis arvutab koordinadid Minecrafti **Overworldi** ja **Netheri** vahel.
 
 Kõikidel vahelehtedel on *külgriba navigatsiooniks*, mis kasutab JS-scripti
 
-Kõik lehed peaksid töötama ka *telefonis*, kuid me ei saa tagada, et **probleemi ei esine**.
+Veebisait on koostatud kasutamiseks ka mobiilseadmetel ja eri proportsioonidega kuvaritel.
 
 # GitHub
 
