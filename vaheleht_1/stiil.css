@@ -126,22 +126,19 @@ a:hover {
 
 /* Kujundame nuppu, mille HTML-i id on "kopeeri". Kopeerimise teeb eraldi JavaScript. */
 #kopeeri {
-    display: block; /* Nupp paikneb tavapärases tekstivoos omaette real. */
-    margin: 20px 0; /* Kaks väärtust: ülal ja all 20px, külgedel 0. */
-    padding: 10px 18px; /* Nupu sees: ülal ja all 10px, külgedel 18px. */
-    border: 2px solid #aaa; /* Piirjoone paksus, pidev joon ja helehall värv. */
-    background: #555; /* Nupu hall taust. */
     color: white; /* Nupu teksti värv. */
     font: inherit; /* Kasutame vanemelemendi fondiseadeid, sealhulgas kirjatüüpi ja suurust. */
     cursor: pointer; /* Nupu kohal muutub hiirekursor käekujuliseks. */
+    display: flex; /* Võimaldab sisu keskele joondada */
+    align-items: center; /* Joondab vertikaalselt keskele */
+    justify-content: center; /* Joondab horisontaalselt keskele */
+    width: 400px; /* Nupu standardlaius (400px) */
+    height: 60px; /* Nupu standardkõrgus (60px) */
+    border: none; /* Eemaldab vaikimisi äärise */
+    background: url("../pildid/nupp.png") no-repeat center / 100% 100%; /* Venitab nupupildi täpselt nupu mõõtu */
 }
 
 /* Hiirekursori all läheb nupu taust heledamaks. */
-#kopeeri:hover { background: #707070; }
-
-/*
-    :focus-visible näitab fookust siis, kui brauser peab seda vajalikuks,
-    näiteks kui kasutaja liigub Tab-klahviga nupule.
-    outline lisab välise kontuuri; outline-offset jätab kontuuri ja nupu vahele 3px.
-*/
-#kopeeri:focus-visible { outline: 3px solid #ffe699; outline-offset: 3px; }
+#kopeeri:hover{
+    filter: brightness(1.1); /* Muudab nupu 10% heledamaks */
+}
