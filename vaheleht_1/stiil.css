@@ -133,6 +133,7 @@ a:hover {
     align-items: center; /* Joondab vertikaalselt keskele */
     justify-content: center; /* Joondab horisontaalselt keskele */
     width: 400px; /* Nupu standardlaius (400px) */
+    max-width: 100%; /* Et nupp ei ületaks ekraani laiust*/
     height: 60px; /* Nupu standardkõrgus (60px) */
     border: none; /* Eemaldab vaikimisi äärise */
     background: url("../pildid/nupp.png") no-repeat center / 100% 100%; /* Venitab nupupildi täpselt nupu mõõtu */
