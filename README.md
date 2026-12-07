@@ -1,7 +1,7 @@
 # Tutvustus
 Tere!
 
-Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **pealeht** ehk landing page, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mängu maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega. 
+Projekt *poiss* on **Minecrafti fännisait**, mis koosneb kolmest osast: **pealeht**, kus saab vahelehtede vahel navigeerida, **1. vaheleht**, mis on *satiirilises* võtmes tutvustus, kuidas vallutada Minecrafti serveri maailm, ja **2. vaheleht**, mis aitab mängu maailmas vahemaid arvutada kasuliku kalkulaatoriga. Rühm on kolmeliikmeline ning igaüks saab õppida veebiarendust oma leheküljega. 
 
 Rühma liikmed on **Kevin Reinberg**, **Erik Polyanskiy** ja **Laurits Vainikko**.
 
